@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klastro-mcp"
+version = "0.1.0"
+description = "Servidor MCP somente-leitura que diagnostica travamentos silenciosos de creators entre Atendimento e QA."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Wendell Yan" }]
+dependencies = [
+    "mcp>=2.3,<3",
+    "pydantic>=2.12,<3",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+klastro-mcp = "klastro.mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: sobe o servidor MCP real por stdio"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
